@@ -14,10 +14,28 @@ body {
   overflow: hidden;
 }
 
+.rainbow-gif {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #d2b6dd;
+  animation: rainbow-cycle 1s linear infinite;
+}
+
 .fullscreen-gif {
   display: block;
   width: 100%;
   height: 100vh;
   height: 100dvh;
   object-fit: cover;
+  position: relative;
+  z-index: 1;
+  opacity: 0.92;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes rainbow-cycle {
+  to {
+    filter: hue-rotate(360deg);
+  }
 }

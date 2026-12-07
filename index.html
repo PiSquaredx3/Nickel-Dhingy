@@ -4,10 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
-  <title>Nickel Dhingy</title>
+  <title>GGEZ</title>
   <link rel="stylesheet" href="mycss/styles.css" />
 </head>
 <body>
-  <img class="fullscreen-gif" src="assets/fonts/liquid-chris-chris-chan.gif" alt="" />
+  <div class="rainbow-gif">
+    <img class="fullscreen-gif" src="assets/fonts/liquid-chris-chris-chan.gif" alt="" />
+  </div>
+  <audio id="background-music" loop preload="auto" autoplay>
+    <source src="assets/fonts/21.%20Better%20Off%20Alone%20(Remix)%20(144p).mp3" type="audio/mpeg" />
+  </audio>
+  <script>
+    const music = document.getElementById("background-music");
+    music.volume = 0.35;
+
+    music.play().catch(() => {
+      const startMusic = () => {
+        music.play();
+        document.removeEventListener("pointerdown", startMusic);
+        document.removeEventListener("keydown", startMusic);
+      };
+
+      document.addEventListener("pointerdown", startMusic);
+      document.addEventListener("keydown", startMusic);
+    });
+  </script>
 </body>
 </html>
